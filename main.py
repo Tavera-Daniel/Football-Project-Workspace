@@ -5,43 +5,104 @@
 from Data_Fetcher import Data_Fetcher
 from logicCal import logicCal
 
-fetch = Data_Fetcher()
-league_table = fetch.FetchLeagueData(39) # Fetch the league data for Premier League (league_id = 39)
+totalGames = 38
+ZONES = {"Title": 2, "Top 4": 5, "Survival": 18}  # zone name -> first rank OUTSIDE the zone
 
-calculator = logicCal(league_table) # Create an instance of the Logic_Calculator with the fetched data
-TTeam_stats = None
-while TTeam_stats is None:
-    targetTeam = input("Enter the name of your team: ") # Get user input for their team
-    TTeam_stats = calculator.get_team_stats(targetTeam) # Get the stats for the target team
+def ordinal(n):  # 1 -> 1st, 2 -> 2nd, 11 -> 11th
+    if 11 <= n % 100 <= 13:
+        return f"{n}th"
+    return f"{n}" + {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
 
+def pick_team(calculator):
+    TTeam_stats = None
+    while TTeam_stats is None:
+        targetTeam = input("Enter the name of your team: ") # Get user input for their team
+        TTeam_stats = calculator.get_team_stats(targetTeam) # Get the stats for the target team
+    return TTeam_stats
 
-if TTeam_stats:
+def show_summary(calculator, TTeam_stats):
     maxPointsTeam = calculator.calculate_max_points(TTeam_stats['points'],TTeam_stats['played'])
-    print(f"Found {TTeam_stats['team_name']} with {TTeam_stats['points']} points. It currently sits at {TTeam_stats['rank']}th place.")
+    gamesLeft = totalGames - TTeam_stats['played']
+    print(f"\nFound {TTeam_stats['team_name']} with {TTeam_stats['points']} points. It currently sits at {ordinal(TTeam_stats['rank'])} place.")
     print(f"The highest amount of points {TTeam_stats['team_name']} can get are {maxPointsTeam} points")
+    print(f"They currently have {gamesLeft} games left to play.\n")
+
+def show_zone(calculator, TTeam_stats, zoneName, boundaryRank):
+    gatekeeper = calculator.GetRivalCeiling(TTeam_stats, boundaryRank)
+    result = calculator.CalculateMagicNumber(TTeam_stats, gatekeeper, boundaryRank)
+    status = result['status']
+    magic = result['magic_number']
+    name = TTeam_stats['team_name']
+    pointsLeft = (totalGames - TTeam_stats['played']) * 3
+
+    if status == "CLINCHED":
+        print(f"{zoneName}: CLINCHED - {gatekeeper['team_name']} can reach at most {gatekeeper['ceiling']} pts.")
+    elif status == "ELIMINATED":
+        print(f"{zoneName}: ELIMINATED - {name} can no longer finish in this zone.")
+    elif status == "OUT_OF_CONTROL":
+        print(f"{zoneName}: OUT OF CONTROL - needs {magic} pts but only {pointsLeft} left. Needs help from other results.")
+    else:  # ACTIVE
+        print(f"{zoneName}: ACTIVE - needs {magic} more pts to guarantee it "
+              f"({gatekeeper['team_name']} can still reach {gatekeeper['ceiling']}).")
+
+
+def show_table(league_table):
+    print(f"\n{'Pos':<5}{'Team':<22}{'Pts':>4}{'P':>4}")
+    for team in league_table:
+        print(f"{team['rank']:<5}{team['team_name']:<22}{team['points']:>4}{team['played']:>4}")
+
+def show_menu():
+    print("\nWhat do you want to know?")
+    print("  1. Title chances")
+    print("  2. Top 4 chances")
+    print("  3. Relegation / survival")
+    print("  4. All of the above")
+    print("  5. Show league table")
+    print("  6. Pick a different team")
+    print("  q. Quit")
+
+def main():
+    fetch = Data_Fetcher()
+    league_table = fetch.FetchLeagueData(39) # Fetch the league data for Premier League (league_id = 39)
+    calculator = logicCal(league_table) # Create an instance of the Logic_Calculator with the fetched data
+
+    TTeam_stats = pick_team(calculator)
+    show_summary(calculator, TTeam_stats)
+
+    zone_options = {"1": "Title", "2": "Top 4", "3": "Survival"}
+
+    while True:
+        show_menu()
+        choice = input("Choose an option: ").strip().lower()
+
+        if choice in zone_options:
+            zoneName = zone_options[choice]
+            print()
+            show_zone(calculator, TTeam_stats, zoneName, ZONES[zoneName])
+        elif choice == "4":
+            print()
+            for zoneName, boundaryRank in ZONES.items():
+                show_zone(calculator, TTeam_stats, zoneName, boundaryRank)
+        elif choice == "5":
+            show_table(league_table)
+        elif choice == "6":
+            TTeam_stats = pick_team(calculator)
+            show_summary(calculator, TTeam_stats)
+        elif choice == "q":
+            print("Goodbye!")
+            break
+        else:
+            print("Not a valid option, try again.")
+
+
+if __name__ == "__main__":
+    main()
 
 
 
-barelyMadeTeam = calculator.barelyMadeIt()
 
 
-
-print(f"The team in 1st place is: {league_table[0]['team_name']} ")
-
-
-
-
-
-
-''' # --- LAYER 2: LOGIC ENGINE ---
-METHOD GetRivalCeiling(AllTeams, TargetTeam, BoundaryRank):
-    // Logic to find the max potential points of the "gatekeeper" team
-    RETURN ceiling_value
-
-METHOD CalculateMagicNumber(TargetPoints, RivalCeiling):
-    // The (Ceiling - Points) + 1 math
-    RETURN result
-
+''' # 
 METHOD IdentifySixPointers(TargetTeam, UpcomingFixtures, RivalList):
     // Logic to see if upcoming games are against "Direct Rivals"
     RETURN match_list # '''
