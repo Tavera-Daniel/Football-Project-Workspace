@@ -1,0 +1,222 @@
+{
+    "get": "standings",
+    "parameters": {
+        "league": "39",
+        "season": "2024"
+    },
+    "errors": [],
+    "results": 1,
+    "response": [
+        {
+            "league": {
+                "id": 39,
+                "name": "Premier League",
+                "season": 2024,
+                "standings": [
+                    [
+                        {
+                            "rank": 1,
+                            "team": {
+                                "name": "Liverpool"
+                            },
+                            "points": 76,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 2,
+                            "team": {
+                                "name": "Arsenal"
+                            },
+                            "points": 66,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 3,
+                            "team": {
+                                "name": "Manchester City"
+                            },
+                            "points": 61,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 4,
+                            "team": {
+                                "name": "Chelsea"
+                            },
+                            "points": 60,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 5,
+                            "team": {
+                                "name": "Newcastle"
+                            },
+                            "points": 57,
+                            "all": {
+                                "played": 31
+                            }
+                        },
+                        {
+                            "rank": 6,
+                            "team": {
+                                "name": "Aston Villa"
+                            },
+                            "points": 55,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 7,
+                            "team": {
+                                "name": "Nottingham Forest"
+                            },
+                            "points": 54,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 8,
+                            "team": {
+                                "name": "Brighton"
+                            },
+                            "points": 51,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 9,
+                            "team": {
+                                "name": "Bournemouth"
+                            },
+                            "points": 48,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 10,
+                            "team": {
+                                "name": "Brentford"
+                            },
+                            "points": 46,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 11,
+                            "team": {
+                                "name": "Fulham"
+                            },
+                            "points": 45,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 12,
+                            "team": {
+                                "name": "Crystal Palace"
+                            },
+                            "points": 43,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 13,
+                            "team": {
+                                "name": "Everton"
+                            },
+                            "points": 40,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 14,
+                            "team": {
+                                "name": "West Ham"
+                            },
+                            "points": 38,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 15,
+                            "team": {
+                                "name": "Manchester United"
+                            },
+                            "points": 37,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 16,
+                            "team": {
+                                "name": "Wolves"
+                            },
+                            "points": 34,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 17,
+                            "team": {
+                                "name": "Tottenham"
+                            },
+                            "points": 33,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 18,
+                            "team": {
+                                "name": "Leicester"
+                            },
+                            "points": 24,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 19,
+                            "team": {
+                                "name": "Ipswich"
+                            },
+                            "points": 21,
+                            "all": {
+                                "played": 32
+                            }
+                        },
+                        {
+                            "rank": 20,
+                            "team": {
+                                "name": "Southampton"
+                            },
+                            "points": 10,
+                            "all": {
+                                "played": 32
+                            }
+                        }
+                    ]
+                ]
+            }
+        }
+    ]
+}

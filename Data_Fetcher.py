@@ -15,23 +15,22 @@ class Data_Fetcher:
         self.api_host = "v3.football.api-sports.io"
         self.base_url = "https://v3.football.api-sports.io/standings"
 
-    def FetchLeagueData(self, league_id):
+    def FetchLeagueData(self, league_id, cache_file = None, season = config.SEASON):
+        if cache_file is None:
+            cache_file = f"standings_cache_{season}.json"
         
         try:
-            with open("standings_cache.json", "r") as f:
-                print("Using cached data...")
+            with open(cache_file, "r") as f:
+                print(f"Using cached data from {cache_file}...")
                 data = json.load(f)
         
         except FileNotFoundError:
-            print("No cache found, fetching from API...")
+            print(f"No cache found, fetching season {season} from API...")
             #The Handshake with the API Data retrieval
-            headers = { #Tells the API who we are and what key we are using to access it
-            "X-RapidAPI-Key": self.api_key,
-            "X-RapidAPI-Host": self.api_host
-            }
+            headers = {"x-apisports-Key": self.api_key,}#Tells the API who we are and what key we are using to access it
             parameters = {# what exactly are we using from the API
                 "league": league_id,
-                "season": 2024
+                "season": season
             }
             response = requests.get(self.base_url, headers=headers, params=parameters)#requets.get is the actual call to the API
             response.raise_for_status()  # Check if the request was successful
@@ -49,8 +48,11 @@ class Data_Fetcher:
             #Open the file 'standings_cache.json' for writing, and while it's open, let's just call it f
             if data.get("errors"):
                 raise RuntimeError(f"API error: {data['errors']}")
+            
+            if not data.get("response"):
+                raise RuntimeError(f"No standings returned for seasons{season}.")
 
-            with open("standings_cache.json", "w") as f:
+            with open(cache_file, "w") as f:
                 json.dump(data, f, indent = 4)  # Cache the data for future use
 
         raw_data = data['response'][0]['league']['standings'][0]  # Extract the relevant part of the data
@@ -74,8 +76,6 @@ class Data_Fetcher:
 
 
 
-
-#set API_KEY = "3ff551b6ec30a9cc657844149d588db7"
 #set API_HOST = "v3.football.api-sports.io"
 
 #set URL = "https://v3.football.api-sports.io/standings?league=" + league_id + "&season=2024"

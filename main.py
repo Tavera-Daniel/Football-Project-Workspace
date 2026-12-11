@@ -3,8 +3,11 @@
 #Use methods like calculate_top_4,identify_direct_rivals(), calculate_Title_hopes etc
 
 from Data_Fetcher import Data_Fetcher
+from FootballData_Fetcher import FootballData_Fetcher
 from logicCal import logicCal
+import config
 
+USE_TEST_DATA = False
 totalGames = 38
 ZONES = {"Title": 2, "Top 4": 5, "Survival": 18}  # zone name -> first rank OUTSIDE the zone
 
@@ -62,8 +65,12 @@ def show_menu():
     print("  q. Quit")
 
 def main():
-    fetch = Data_Fetcher()
-    league_table = fetch.FetchLeagueData(39) # Fetch the league data for Premier League (league_id = 39)
+    if USE_TEST_DATA:
+        league_table = Data_Fetcher().FetchLeagueData(39, "test_standings.json")   # made-up mid-season table
+    elif config.DATA_SOURCE == "football-data":
+        league_table = FootballData_Fetcher().FetchLeagueData("PL")               # live current season
+    else:
+        league_table = Data_Fetcher().FetchLeagueData(39)                         # API-Football, 2024 cache
     calculator = logicCal(league_table) # Create an instance of the Logic_Calculator with the fetched data
 
     TTeam_stats = pick_team(calculator)
